@@ -316,6 +316,59 @@ html[data-theme=diary] .cm:nth-of-type(2) i{transform:rotate(6deg)}
 html[data-theme=diary] .cm:nth-of-type(3n) i{transform:rotate(-3deg)}
 html[data-theme=diary] .st::before{content:"✦";color:var(--ac);font-size:1.1rem;margin-right:-4px}
 html[data-theme=diary] .st::after{height:9px;border-radius:9px;background:var(--hl);opacity:.45;transform:rotate(-.6deg)}
+/* ---- 隱藏的行李清單（連點「旅」印章 3 下打開） ---- */
+.seal{cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#pack{width:min(460px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 40px));padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;font-family:var(--body)}
+#pack[open]{display:flex;flex-direction:column;animation:pk .28s cubic-bezier(.3,1.3,.5,1)}
+#pack::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+@keyframes pk{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.pk-h{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;border-bottom:1px dashed var(--line)}
+.pk-h .seal{margin:0;flex:none;animation:none;transform:rotate(var(--rot,-4deg))}
+.pk-h h2{margin:0;font-family:var(--head);font-size:1.2rem;letter-spacing:.08em;flex:1}
+.pk-h small{display:block;font-family:var(--body);font-size:.74rem;color:var(--sub);letter-spacing:.04em;font-weight:500}
+.pk-x{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:var(--ai2);color:var(--ai);font-size:1.1rem;cursor:pointer}
+.pk-bar{height:6px;margin:12px 18px 0;border-radius:6px;background:var(--ai2);overflow:hidden}
+.pk-bar i{display:block;height:100%;background:var(--ai);border-radius:6px;transition:width .3s}
+.pk-done .pk-bar i{background:var(--shu)}
+.pk-b{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 8px;overscroll-behavior:contain}
+.pk-g h3{display:flex;align-items:center;gap:8px;margin:16px 0 6px;font-family:var(--head);font-size:.92rem;letter-spacing:.08em}
+.pk-g h3 span{margin-left:auto;font-family:var(--body);font-size:.74rem;color:var(--sub);font-weight:500}
+.pk-i{display:flex;align-items:center;gap:6px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:.92rem}
+.pk-i label{flex:none;display:grid;place-items:center;width:34px;height:40px;cursor:pointer}
+.pk-i input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--sub);border-radius:6px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.pk-i input:checked{background:var(--ai);border-color:var(--ai)}
+.pk-i input:checked::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.pk-n{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:9px 2px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.pk-n span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .15s}
+.pk-n small{flex:none;font-weight:700;color:var(--ai);font-size:.82rem;font-variant-numeric:tabular-nums}
+.pk-n i{margin-left:auto;flex:none;font-style:normal;font-size:.72rem;color:var(--sub)}
+.pk-i:has(input:checked) .pk-n span{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--shu)}
+.pk-i:has(input:checked) .pk-n small{color:var(--sub)}
+.pk-c{margin-left:auto;flex:none;font-style:normal;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:20px;color:var(--bc);background:color-mix(in srgb,var(--bc) 13%,transparent);white-space:nowrap}
+.pk-i.open{border-bottom-color:transparent}
+.pk-i.open .pk-n span{color:var(--ai)}
+.pk-e{margin:0 0 4px;padding:10px 12px 12px;border-radius:var(--r2);background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);display:grid;gap:10px}
+.pk-q{display:flex;align-items:center;gap:10px;font-size:.84rem}
+.pk-q span{color:var(--sub);margin-right:4px}
+.pk-q button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ai);font:inherit;font-size:1rem;cursor:pointer}
+.pk-q b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.pk-bs{display:flex;flex-wrap:wrap;gap:6px}
+.pk-bs button{--bc:var(--sub);font:inherit;font-size:.78rem;padding:4px 10px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--bc) 35%,transparent);background:var(--paper);color:var(--ink);cursor:pointer}
+.pk-bs button[aria-pressed=true]{background:color-mix(in srgb,var(--bc) 15%,var(--paper));border-color:var(--bc);color:var(--bc);font-weight:700}
+.pk-del{justify-self:start;border:0;background:none;color:var(--shu);font:inherit;font-size:.78rem;text-decoration:underline;cursor:pointer;padding:0}
+.pk-w{margin:-2px 0 6px 40px;font-size:.76rem;font-weight:700;color:var(--shu)}
+.pk-g h3 small{font-family:var(--body);font-size:.7rem;color:var(--sub);font-weight:500;margin-left:2px}
+.pk-v{display:flex;gap:4px;margin:12px 18px 0;padding:3px;border-radius:20px;background:var(--ai2)}
+.pk-v button{flex:1;border:0;border-radius:20px;padding:5px 0;background:none;font:inherit;font-size:.82rem;font-weight:700;color:var(--sub);cursor:pointer}
+.pk-v button[aria-pressed=true]{background:var(--paper);color:var(--ai);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pk-f{display:flex;gap:8px;padding:12px 18px;border-top:1px dashed var(--line);background:var(--bg)}
+.pk-f select,.pk-f input{font:inherit;font-size:.88rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r2);padding:7px 8px;min-width:0}
+.pk-f input{flex:1}
+.pk-f button{flex:none;font:inherit;font-size:.86rem;font-weight:700;border:0;border-radius:var(--r2);padding:0 14px;background:var(--ai);color:var(--bg);cursor:pointer}
+.pk-r{display:block;margin:12px auto 6px;border:0;background:none;color:var(--sub);font:inherit;font-size:.78rem;text-decoration:underline;cursor:pointer}
+.pk-ok{margin:14px 0 4px;padding:10px;border-radius:var(--r2);background:var(--shu2);color:var(--shu);text-align:center;font-weight:700;font-size:.9rem}
+#pack:focus,.pk-b:focus{outline:none}
+@media(prefers-reduced-motion:reduce){#pack[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -597,7 +650,7 @@ function go(d){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(b)go(b.dataset.day)});
 document.addEventListener('keydown',e=>{
-  if(e.target.closest('input,textarea'))return;
+  if(e.target.closest('input,textarea,select')||document.querySelector('dialog[open]'))return;
   const o=order(),i=o.indexOf(cur);
   if(e.key==='ArrowLeft'&&o[i-1])go(o[i-1]);
   if(e.key==='ArrowRight'&&o[i+1])go(o[i+1]);
@@ -605,7 +658,7 @@ document.addEventListener('keydown',e=>{
 let sx=0,sy=0;
 document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{
-  if(e.target.closest('nav,.tr'))return;
+  if(e.target.closest('nav,.tr,dialog'))return;
   const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)<70||Math.abs(dy)>45)return;
   const o=order(),i=o.indexOf(cur);
@@ -650,6 +703,95 @@ if(SHOW_SWITCHER){
   sn.innerHTML=Array.from({length:22},()=>{const z=(2+Math.random()*4).toFixed(1),d=(10+Math.random()*12).toFixed(1);
     return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z}px;height:${z}px;--dx:${Math.round(Math.random()*80-40)}px;animation-duration:${d}s;animation-delay:-${(Math.random()*d).toFixed(1)}s"></i>`}).join('');
   document.body.prepend(sn)})();
+/* ---- 隱藏的行李清單 ----
+   入口：快速連點「旅」印章 3 下。打勾、數量、行李的修改只存在自己的手機
+   預設項目格式：['名稱', 數量, '行李代號']，行李代號見 BAGS，留空 '' 代表未分配 */
+const BAGS = {
+  case:  { icon:'🧳', name:'行李箱', hint:'托運',     color:'#3b78d4' },
+  pack:  { icon:'🎒', name:'背包',   hint:'隨身登機', color:'#e06a35' },
+  pouch: { icon:'👛', name:'隨身小包', hint:'',       color:'#b8860b' },
+  duffel:{ icon:'👜', name:'行李袋', hint:'',         color:'#8a5cc7' }
+};
+const PACKING = {
+  '證件':[['護照',1,'pouch'],['電子機票／登機證',1,'pouch'],['Visit Japan Web QR Code',1,'pouch'],['ALGS 門票',1,'pouch'],['日幣現金',1,'pouch'],['信用卡',1,'pouch'],['旅平險資料',1,'pack']],
+  '電子':[['手機',1,'pouch'],['充電器＋傳輸線',1,'pack'],['行動電源',1,'pack'],['網卡／eSIM',1,'pouch'],['耳機',1,'pack']],
+  '保暖衣物':[['發熱衣',3,'case'],['毛衣',2,'case'],['羽絨外套',1,''],['毛帽',1,'case'],['手套',1,'case'],['圍巾',1,'case'],['厚襪子',4,'case'],['防滑鞋／冰爪',1,'case'],['睡衣',1,'case']],
+  '盥洗保養':[['牙刷牙膏',1,'case'],['保養品',1,'case'],['護唇膏',1,'pack'],['護手霜',1,'pack'],['隱形眼鏡／眼鏡',1,'pack']],
+  '藥品':[['常備藥',1,'pack'],['感冒藥',1,'pack'],['腸胃藥',1,'pack'],['OK 繃',1,'pack']],
+  '其他':[['暖暖包',10,'case'],['口罩',5,'pack'],['環保袋',2,'pack'],['摺疊傘',1,'pack'],['墨鏡（雪地反光）',1,'pack']]
+};
+const PK_KEY='algs-pack';
+const pkLoad=()=>{let o={};try{o=JSON.parse(localStorage.getItem(PK_KEY)||'{}')}catch(e){}return Object.assign({checked:{},custom:{},meta:{},view:'cat'},o)};
+const pkSave=st=>{try{localStorage.setItem(PK_KEY,JSON.stringify(st))}catch(e){}};
+let pkOpen='';
+function pkItems(st){
+  const cats=[...new Set([...Object.keys(PACKING),...Object.keys(st.custom)])],out=[];
+  cats.forEach(c=>{
+    (PACKING[c]||[]).forEach(([t,n,bag])=>out.push({c,t,n:n||1,bag:bag||''}));
+    (st.custom[c]||[]).forEach(t=>out.push({c,t,n:1,bag:'',mine:1}));
+  });
+  out.forEach(x=>{x.k=x.c+'|'+x.t;Object.assign(x,st.meta[x.k]||{});x.done=!!st.checked[x.k]});
+  return{cats,items:out};
+}
+const pkWarn=x=>x.bag==='case'&&/行動電源|鋰電池/.test(x.t)?'<div class="pk-w">⚠ 行動電源不能托運，請放隨身行李</div>':'';
+const pkChip=b=>b&&BAGS[b]?`<em class="pk-c" style="--bc:${BAGS[b].color}">${BAGS[b].icon} ${esc(BAGS[b].name)}</em>`:'';
+function pkRow(x,view){
+  const ed=pkOpen===x.k?`<div class="pk-e"><div class="pk-q"><span>數量</span><button type="button" data-q="-1" aria-label="減少">−</button><b>${x.n}</b><button type="button" data-q="1" aria-label="增加">＋</button></div>`+
+    `<div class="pk-bs">${Object.entries(BAGS).map(([id,b])=>`<button type="button" data-bag="${id}" style="--bc:${b.color}" aria-pressed="${x.bag===id}">${b.icon} ${esc(b.name)}</button>`).join('')}<button type="button" data-bag="" aria-pressed="${!x.bag}">未分配</button></div>`+
+    (x.mine?`<button type="button" class="pk-del">刪除這個項目</button>`:'')+`</div>`:'';
+  return `<div class="pk-i${pkOpen===x.k?' open':''}" data-k="${esc(x.k)}"><label><input type="checkbox"${x.done?' checked':''} aria-label="${esc(x.t)}"></label>`+
+    `<button type="button" class="pk-n"><span>${esc(x.t)}</span>${x.n>1?`<small>×${x.n}</small>`:''}${view==='bag'?`<i>${esc(x.c)}</i>`:pkChip(x.bag)}</button></div>${pkWarn(x)}${ed}`;
+}
+function pkRender(){
+  const st=pkLoad(),dl=document.getElementById('pack'),{cats,items}=pkItems(st);
+  const total=items.length,done=items.filter(x=>x.done).length;
+  const groups=st.view==='bag'
+    ?[...Object.entries(BAGS).map(([id,b])=>({h:`${b.icon} ${esc(b.name)}${b.hint?`<small>${esc(b.hint)}</small>`:''}`,list:items.filter(x=>x.bag===id)})),{h:'未分配',list:items.filter(x=>!BAGS[x.bag])}]
+    :cats.map(c=>({h:esc(c),list:items.filter(x=>x.c===c)}));
+  const body=groups.filter(g=>g.list.length).map(g=>`<div class="pk-g"><h3>${g.h}<span>${g.list.filter(x=>x.done).length}/${g.list.length}</span></h3>${g.list.map(x=>pkRow(x,st.view)).join('')}</div>`).join('');
+  dl.classList.toggle('pk-done',total>0&&done===total);
+  dl.querySelector('.pk-h small').textContent=`已準備 ${done} / ${total}`;
+  dl.querySelector('.pk-bar i').style.width=(total?done/total*100:0)+'%';
+  dl.querySelectorAll('.pk-v button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
+  const pb=dl.querySelector('.pk-b'),y=pb.scrollTop;
+  pb.innerHTML=(total&&done===total?'<div class="pk-ok">全部準備好了，出發吧 ✈️</div>':'')+body+'<button type="button" class="pk-r">清除所有勾選</button>';
+  pb.scrollTop=y;
+  const sel=dl.querySelector('.pk-f select'),sv=sel.value;
+  sel.innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');if(cats.includes(sv))sel.value=sv;
+}
+(()=>{
+  const dl=document.createElement('dialog');dl.id='pack';
+  dl.innerHTML=`<div class="pk-h"><div class="seal">旅</div><h2>行李清單<small></small></h2><button type="button" class="pk-x" aria-label="關閉">×</button></div><div class="pk-bar"><i></i></div>`+
+    `<div class="pk-v" role="group" aria-label="檢視方式"><button type="button" data-v="cat">依分類</button><button type="button" data-v="bag">依行李</button></div>`+
+    `<div class="pk-b" tabindex="-1"></div><form class="pk-f"><select aria-label="分類"></select><input placeholder="新增項目" aria-label="新增項目" maxlength="40"><button>加入</button></form>`;
+  document.body.append(dl);
+  const upd=f=>{const st=pkLoad();f(st);pkSave(st);pkRender()};
+  dl.addEventListener('change',e=>{const r=e.target.closest('.pk-i');if(!r)return;upd(st=>{if(e.target.checked)st.checked[r.dataset.k]=1;else delete st.checked[r.dataset.k]})});
+  dl.addEventListener('click',e=>{
+    if(e.target===dl||e.target.closest('.pk-x'))return dl.close();
+    const v=e.target.closest('[data-v]');if(v)return upd(st=>{st.view=v.dataset.v});
+    const k=pkOpen;
+    if(e.target.closest('.pk-n')){const kk=e.target.closest('.pk-i').dataset.k;pkOpen=pkOpen===kk?'':kk;return pkRender()}
+    const q=e.target.closest('[data-q]');if(q&&k)return upd(st=>{const it=pkItems(st).items.find(x=>x.k===k);st.meta[k]={...st.meta[k],n:Math.max(1,Math.min(99,it.n+(+q.dataset.q)))}});
+    const b=e.target.closest('[data-bag]');if(b&&k)return upd(st=>{st.meta[k]={...st.meta[k],bag:b.dataset.bag}});
+    if(e.target.closest('.pk-del')&&k){const [c,...rr]=k.split('|'),t=rr.join('|');pkOpen='';return upd(st=>{st.custom[c]=(st.custom[c]||[]).filter(x=>x!==t);delete st.checked[k];delete st.meta[k]})}
+    if(e.target.closest('.pk-r')&&confirm('確定要清除所有勾選嗎？'))upd(st=>{st.checked={}});
+  });
+  dl.querySelector('form').addEventListener('submit',e=>{
+    e.preventDefault();const inp=dl.querySelector('.pk-f input'),t=inp.value.trim(),c=dl.querySelector('.pk-f select').value;if(!t)return;
+    upd(st=>{if(!(PACKING[c]||[]).some(x=>x[0]===t)){st.custom[c]=[...new Set([...(st.custom[c]||[]),t])];pkOpen=c+'|'+t}});
+    inp.value='';
+  });
+  dl.addEventListener('close',()=>{pkOpen=''});
+  // 連點印章 3 下（1.2 秒內）
+  let taps=[];
+  document.querySelector('header .seal').addEventListener('click',e=>{
+    const now=Date.now();taps=[...taps.filter(t=>now-t<1200),now];
+    const r=getComputedStyle(e.currentTarget).getPropertyValue('--rot').trim()||'0deg';
+    e.currentTarget.animate([{transform:`scale(1) rotate(${r})`},{transform:`scale(.82) rotate(${r})`},{transform:`scale(1) rotate(${r})`}],{duration:180,easing:'ease-out'});
+    if(taps.length>=3){taps=[];navigator.vibrate?.(30);setTimeout(()=>{pkRender();dl.showModal();dl.querySelector('.pk-b').focus()},180)}
+  });
+})();
 load();setInterval(load,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 </script>
