@@ -318,9 +318,9 @@ html[data-theme=diary] .st::before{content:"✦";color:var(--ac);font-size:1.1re
 html[data-theme=diary] .st::after{height:9px;border-radius:9px;background:var(--hl);opacity:.45;transform:rotate(-.6deg)}
 /* ---- 隱藏的行李清單（連點「旅」印章 3 下打開） ---- */
 .seal{cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-#pack,#shop{width:min(460px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 40px));padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;font-family:var(--body)}
-#pack[open],#shop[open]{display:flex;flex-direction:column;animation:pk .28s cubic-bezier(.3,1.3,.5,1)}
-#pack::backdrop,#shop::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#pack{width:min(460px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 40px));padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;font-family:var(--body)}
+#pack[open]{display:flex;flex-direction:column;animation:pk .28s cubic-bezier(.3,1.3,.5,1)}
+#pack::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 @keyframes pk{from{opacity:0;transform:translateY(16px) scale(.97)}}
 .pk-h{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;border-bottom:1px dashed var(--line)}
 .pk-h .seal{margin:0;flex:none;animation:none;transform:rotate(var(--rot,-4deg))}
@@ -367,44 +367,8 @@ html[data-theme=diary] .st::after{height:9px;border-radius:9px;background:var(--
 .pk-f button{flex:none;font:inherit;font-size:.86rem;font-weight:700;border:0;border-radius:var(--r2);padding:0 14px;background:var(--ai);color:var(--bg);cursor:pointer}
 .pk-r{display:block;margin:12px auto 6px;border:0;background:none;color:var(--sub);font:inherit;font-size:.78rem;text-decoration:underline;cursor:pointer}
 .pk-ok{margin:14px 0 4px;padding:10px;border-radius:var(--r2);background:var(--shu2);color:var(--shu);text-align:center;font-weight:700;font-size:.9rem}
-#pack:focus,#shop:focus,.pk-b:focus{outline:none}
-@media(prefers-reduced-motion:reduce){#pack[open],#shop[open]{animation:none}}
-/* ---- 待買清單＋備忘錄 ---- */
-#shop{position:relative}
-button.lc,button.bx{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
-.bx .v span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.bx:hover{border-color:var(--ai)}
-.hm-m{margin:0 0 10px}
-.pk-ck{flex:none;width:20px;height:20px;margin:10px 7px;border:1.5px solid var(--sub);border-radius:6px;display:grid;place-items:center}
-.pk-ck.on{background:var(--ai);border-color:var(--ai)}
-.pk-ck.on::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
-.pk-i.done .pk-n span{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--shu)}
-.pk-i.done .pk-n small{color:var(--sub)}
-.sh-im{font-size:.72rem!important}
-.sh-sv{margin:14px 0 -4px}
-.sh-d{gap:6px;font-size:.86rem}
-.sh-d>div{display:flex;gap:10px;white-space:pre-wrap}
-.sh-d>div span{flex:none;width:2.6em;color:var(--sub)}
-.sh-d img{display:block;max-width:100%;max-height:220px;border-radius:var(--r2);margin-top:4px}
-.sh-0{padding:40px 0;text-align:center;color:var(--sub);font-size:.88rem}
-.sh-ft{padding:10px 18px;border-top:1px dashed var(--line);background:var(--bg);color:var(--sub);font-size:.74rem;text-align:center}
-.mm{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
-.mm.flash{animation:fl 1.6s ease-out}
-@keyframes fl{0%,40%{border-color:var(--shu);box-shadow:0 0 0 3px var(--shu2)}}
-.mm-h{display:flex;align-items:baseline;gap:6px}
-.mm-h em{font-style:normal;font-size:.8rem}
-.mm-h strong{flex:1;min-width:0;font-size:.95rem}
-.mm-h i{flex:none;font-style:normal;font-size:.72rem;color:var(--sub)}
-.mm-b{margin-top:4px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
-.mm-a{display:flex;gap:6px;margin-top:8px}
-.mm-a button{font:inherit;font-size:.76rem;padding:3px 10px;border-radius:20px;border:1px solid var(--line);background:var(--paper);color:var(--ai);cursor:pointer}
-.pk-big{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 24px;padding-top:max(28px,env(safe-area-inset-top));background:var(--paper);overflow-y:auto;cursor:pointer}
-.pk-big[hidden]{display:none}
-.pk-big small{color:var(--sub);font-size:.9rem}
-.pk-big div{font-size:1.9rem;font-weight:700;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.pk-big p{margin:0;color:var(--sub);font-size:.76rem}
-.pk-big:focus{outline:none}
-@media(prefers-reduced-motion:reduce){.mm.flash{animation:none}}
+#pack:focus,.pk-b:focus{outline:none}
+@media(prefers-reduced-motion:reduce){#pack[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -434,8 +398,6 @@ const ICONS = {
   plane:'<path d="M10.5 13.5 4 11l1.5-1.5 7 1 3.5-3.5c.8-.8 2.2-.8 2.5 0 .3.3.2 1.7-.5 2.5L14.5 13l1 7L14 21.5l-2.5-6.5-3 3V20l-1.5 1-1-3.5-3.5-1 1-1.5h2l3-3"/>',
   train:'<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l1.5-3.5M15 20l-1.5-3.5"/><circle cx="9.3" cy="13.3" r=".4"/><circle cx="14.7" cy="13.3" r=".4"/>',
   food:'<path d="M7 3.5v17M4.5 3.5V8a2.5 2.5 0 0 0 5 0V3.5M16.5 20.5v-17c-2 0-3.5 2.5-3.5 6v4.5h3.5"/>',
-  bag:'<path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>',
-  note:'<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5M9 11h6M9 14.5h6M9 18h3.5"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
 };
 const LINKS = [
@@ -654,11 +616,7 @@ function renderHome(animate){
   const dl=days.map(d=>{
     const sm=summary(d);
     return `<button class="dc${todayDay&&todayDay.day===d.day?' today':''}" data-day="${esc(d.day)}"><div class="dt"><b>${esc(d.date||'')}</b><span>${esc(wk(d.date))}</span></div><div class="dm"><small>${esc(label(d))}</small><strong>${esc(d.title||sm||'行程')}</strong>${d.title&&sm?`<span>${esc(sm)}</span>`:''}</div>${(w=>w?`<span class="dw">${WMO(w.code)[0]}<small>${deg(w.lo)}/${deg(w.hi)}</small></span>`:'')(wxOf(d))}<i>›</i></button>`}).join('');
-  const sd=shop.filter(x=>x.done).length,pins=memo.filter(x=>x.pin).map(memoBox).join('');
-  const tiles=(shop.length?`<button type="button" class="lc" data-open="shop"><b class="ic"><svg viewBox="0 0 24 24">${ICONS.bag}</svg></b><div><strong>待買清單</strong><span>已買 ${sd} / ${shop.length}</span></div><em>›</em></button>`:'')+
-    (memo.length?`<button type="button" class="lc" data-open="memo"><b class="ic"><svg viewBox="0 0 24 24">${ICONS.note}</svg></b><div><strong>備忘錄</strong><span>${memo.length} 則</span></div><em>›</em></button>`:'');
-  const sh=tiles||pins?`<h3 class="st">待買・備忘</h3>${pins?`<div class="info hm-m">${pins}</div>`:''}${tiles?`<div class="lk">${tiles}</div>`:''}`:'';
-  document.getElementById('main').innerHTML=`<div class="home${animate?' fade':''}">${cd}${sh}<h3 class="st">連結</h3><div class="lk">${lk}</div><h3 class="st">行程一覽</h3><div class="dl">${dl}</div></div>`;
+  document.getElementById('main').innerHTML=`<div class="home${animate?' fade':''}">${cd}<h3 class="st">連結</h3><div class="lk">${lk}</div><h3 class="st">行程一覽</h3><div class="dl">${dl}</div></div>`;
   document.title='北海道 ALGS 行';
   const cu=document.querySelector('.cu');
   if(cu&&!countDone&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -673,9 +631,6 @@ function render(animate){
   const idx=days.findIndex(d=>d.day===cur), day=days[idx];
   const info=[];
   const wb=wxBox(day);if(wb)info.push(wb);
-  memo.filter(x=>x.day===day.day).forEach(x=>info.push(memoBox(x)));
-  const here=shopHere(day);
-  if(here.length)info.push(`<button type="button" class="box bx" data-open="shop"><b>買</b><div class="v"><strong>這天可以買 ${here.length} 樣</strong><span>${here.map(x=>esc(x.t)+`（${esc(x.where)}）`).join('、')}</span></div></button>`);
   if(day.hotel)info.push(`<div class="box"><b>宿</b><div class="v"><strong>${esc(day.hotel)}</strong>${day.hotel_note?`<span>${esc(day.hotel_note)}</span>`:''}</div></div>`);
   const groups=groupItems(day.items),pg=progress(day,groups);
   const prev=idx>0?days[idx-1]:{day:'home',date:'首頁'},next=days[idx+1];
@@ -712,13 +667,8 @@ document.addEventListener('touchend',e=>{
 
 async function load(){
   try{
-    const ext=Promise.allSettled([get('shop'),get('memo')]);
     const [d,it]=await Promise.all([get('days'),get('data')]);
     build(d,it);
-    const [s,m]=await ext;
-    if(s.status==='fulfilled')shop=parseShop(s.value);
-    if(m.status==='fulfilled')memo=parseMemo(m.value);
-    if(document.getElementById('shop')?.open)shRender();
     const first=!window.__r;window.__r=1;
     const y=scrollY;render(false);if(!first)scrollTo(0,y);else toMark();
     loadWx().catch(e=>console.warn('天氣',e));
@@ -841,93 +791,6 @@ function pkRender(){
     e.currentTarget.animate([{transform:`scale(1) rotate(${r})`},{transform:`scale(.82) rotate(${r})`},{transform:`scale(1) rotate(${r})`}],{duration:180,easing:'ease-out'});
     if(taps.length>=3){taps=[];navigator.vibrate?.(30);setTimeout(()=>{pkRender();dl.showModal();dl.querySelector('.pk-b').focus()},180)}
   });
-})();
-/* ---- 待買清單＋備忘錄 ----
-   資料來自試算表的 shop、memo 分頁（網頁只讀，在試算表編輯），大家都看得到
-   shop 欄位：item 品名｜where 店家｜who 誰買｜price 單價(日幣)｜qty 數量｜note 備註｜img 圖片網址｜done 已買(勾選框)
-   memo 欄位：title 標題｜body 內容｜day 哪一天(同 days 分頁的 day，留空＝全程)｜pin 置頂到首頁(勾選框) */
-let shop=[],memo=[],shMode='shop',shK='';
-const yes=v=>/^(true|y|yes|是|v|1|✓|✔|ok|已買)$/i.test(String(v||'').trim());
-const num=v=>+String(v||'').replace(/[^\d.]/g,'')||0;
-const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
-// 分頁不存在時 gviz 會回傳第一個分頁，所以用必填欄位過濾
-const parseShop=r=>r.filter(x=>x.item).map((x,i)=>({id:'s'+i,t:x.item,where:x.where||'',who:x.who||'',price:num(x.price),qty:Math.max(1,num(x.qty)||1),note:x.note||'',img:/^https?:/.test(x.img||'')?x.img:'',done:yes(x.done)}));
-const parseMemo=r=>r.filter(x=>'body' in x&&(x.title||x.body)).map((x,i)=>({id:'m'+i,t:x.title||'',body:x.body||'',day:x.day||'',pin:yes(x.pin)}));
-const nrm=s=>String(s||'').toLowerCase().replace(/\s*[（(].*$/,'').replace(/[\s　・·]/g,'');
-// 當天行程的地點跟 where 對得上（互相包含）就提示
-function shopHere(day){
-  const ps=[...new Set(day.items.map(i=>nrm(i.place)).filter(p=>p.length>1))];
-  return shop.filter(x=>{const w=nrm(x.where);return !x.done&&w.length>1&&ps.some(p=>p.includes(w)||w.includes(p))});
-}
-const memoBox=x=>`<button type="button" class="box bx" data-open="memo" data-id="${x.id}"><b>記</b><div class="v"><strong>${esc(x.t||'備忘')}</strong>${x.body?`<span>${esc(x.body)}</span>`:''}</div></button>`;
-const dayName=k=>{const d=days.find(d=>d.day===k);return d?`${label(d)} ${d.date||''}`.trim():k};
-function shRow(x,view){
-  const open=shK===x.id;
-  const chip=view==='who'?(x.where?`<i>${esc(x.where)}</i>`:''):(x.who?`<em class="pk-c" style="--bc:var(--shu)">${esc(x.who)}</em>`:'');
-  const info=[x.where&&['店家',esc(x.where)],x.who&&['誰買',esc(x.who)],x.price&&['價格',yen(x.price)+(x.qty>1?` × ${x.qty} = ${yen(x.price*x.qty)}`:'')],x.note&&['備註',esc(x.note)]].filter(Boolean);
-  const ed=open?`<div class="pk-e sh-d">${info.map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join('')||'<div><span>沒有其他資訊</span></div>'}`+
-    (x.img?`<a href="${esc(x.img)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="${esc(x.t)}" loading="lazy"></a>`:'')+`</div>`:'';
-  return `<div class="pk-i${open?' open':''}${x.done?' done':''}" data-k="${x.id}"><span class="pk-ck${x.done?' on':''}" role="img" aria-label="${x.done?'已買':'未買'}"></span>`+
-    `<button type="button" class="pk-n" aria-expanded="${open}"><span>${esc(x.t)}</span>${x.qty>1?`<small>×${x.qty}</small>`:''}${x.img?'<small class="sh-im">📷</small>':''}${chip}</button></div>${ed}`;
-}
-function shRender(){
-  const dl=document.getElementById('shop'),pb=dl.querySelector('.pk-b'),y=pb.scrollTop,isShop=shMode==='shop';
-  let view='where';try{view=localStorage.getItem('algs-shop-view')||'where'}catch(e){}
-  dl.querySelector('.pk-h .seal').textContent=isShop?'買':'記';
-  dl.querySelectorAll('.pk-v button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===shMode));
-  dl.querySelector('.pk-bar').hidden=!isShop;
-  const sm=dl.querySelector('.pk-h small'),h2=dl.querySelector('.pk-h h2');
-  h2.firstChild.textContent=isShop?'待買清單':'備忘錄';
-  let body;
-  if(isShop){
-    const n=shop.length,d=shop.filter(x=>x.done).length,sum=shop.reduce((a,x)=>a+x.price*x.qty,0);
-    sm.textContent=`已買 ${d} / ${n}`+(sum?`・合計約 ${yen(sum)}`:'');
-    dl.querySelector('.pk-bar i').style.width=(n?d/n*100:0)+'%';
-    dl.classList.toggle('pk-done',n>0&&d===n);
-    const key=view==='who'?'who':'where',keys=[...new Set(shop.map(x=>x[key]).filter(Boolean)),''];
-    const groups=keys.map(k=>({h:k?esc(k):(key==='who'?'還沒分配':'未指定店家'),list:shop.filter(x=>x[key]===k).sort((a,b)=>a.done-b.done)})).filter(g=>g.list.length);
-    body=(n?`<div class="pk-bs sh-sv">${[['where','依店家'],['who','依誰買']].map(([v,t])=>`<button type="button" data-sv="${v}" aria-pressed="${view===v}">${t}</button>`).join('')}</div>`:'')+
-      (n&&d===n?'<div class="pk-ok">全部買齊了 🎉</div>':'')+
-      (groups.map(g=>{const s=g.list.reduce((a,x)=>a+x.price*x.qty,0);
-        return `<div class="pk-g"><h3>${g.h}<span>${g.list.filter(x=>x.done).length}/${g.list.length}${s?`・${yen(s)}`:''}</span></h3>${g.list.map(x=>shRow(x,view)).join('')}</div>`}).join('')||'<div class="sh-0">試算表的 shop 分頁還沒有東西</div>');
-  }else{
-    sm.textContent=`${memo.length} 則`;dl.classList.remove('pk-done');
-    const list=[...memo.filter(x=>x.pin),...memo.filter(x=>!x.pin)];
-    body=list.map(x=>`<div class="mm" data-k="${x.id}"><div class="mm-h">${x.pin?'<em aria-label="置頂">📌</em>':''}<strong>${esc(x.t||'備忘')}</strong>${x.day?`<i>${esc(dayName(x.day))}</i>`:''}</div>`+
-      (x.body?`<div class="mm-b">${esc(x.body)}</div>`:'')+`<div class="mm-a"><button type="button" data-copy>複製</button><button type="button" data-big>大字顯示</button></div></div>`).join('')||'<div class="sh-0">試算表的 memo 分頁還沒有東西</div>';
-  }
-  pb.innerHTML=body;pb.scrollTop=y;
-  dl.querySelector('.sh-ft').textContent=`內容在試算表的 ${shMode} 分頁更新，每分鐘同步`;
-}
-function shOpen(m,id){
-  const dl=document.getElementById('shop');
-  if(m!==shMode){shMode=m;shK='';dl.querySelector('.pk-b').scrollTop=0}
-  shRender();if(!dl.open)dl.showModal();dl.querySelector('.pk-b').focus();
-  const el=id&&dl.querySelector(`[data-k="${id}"]`);
-  if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}
-}
-(()=>{
-  const dl=document.createElement('dialog');dl.id='shop';
-  dl.innerHTML=`<div class="pk-h"><div class="seal">買</div><h2>待買清單<small></small></h2><button type="button" class="pk-x" aria-label="關閉">×</button></div>`+
-    `<div class="pk-v" role="group" aria-label="切換"><button type="button" data-m="shop">🛍 待買</button><button type="button" data-m="memo">📝 備忘</button></div><div class="pk-bar"><i></i></div>`+
-    `<div class="pk-b" tabindex="-1"></div><div class="sh-ft"></div><div class="pk-big" hidden tabindex="-1"></div>`;
-  document.body.append(dl);
-  const big=dl.querySelector('.pk-big');
-  dl.addEventListener('click',e=>{
-    if(!big.hidden){big.hidden=true;return}
-    if(e.target===dl||e.target.closest('.pk-x'))return dl.close();
-    const m=e.target.closest('[data-m]');if(m)return shOpen(m.dataset.m);
-    const v=e.target.closest('[data-sv]');if(v){try{localStorage.setItem('algs-shop-view',v.dataset.sv)}catch(_){}return shRender()}
-    const n=e.target.closest('.pk-n');if(n){const k=n.closest('[data-k]').dataset.k;shK=shK===k?'':k;return shRender()}
-    const x=memo.find(x=>x.id===e.target.closest('.mm')?.dataset.k);if(!x)return;
-    const txt=x.body||x.t;
-    if(e.target.closest('[data-big]')){big.innerHTML=`${x.t&&x.body?`<small>${esc(x.t)}</small>`:''}<div>${esc(txt)}</div><p>點一下關閉</p>`;big.hidden=false;big.focus()}
-    const c=e.target.closest('[data-copy]');
-    if(c)(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{c.textContent='已複製 ✓'},()=>{c.textContent='無法複製'}).finally(()=>setTimeout(()=>{c.textContent='複製'},1500));
-  });
-  dl.addEventListener('keydown',e=>{if(e.key==='Escape'&&!big.hidden){e.preventDefault();big.hidden=true}});
-  dl.addEventListener('close',()=>{shK='';big.hidden=true});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!b.closest('dialog'))shOpen(b.dataset.open,b.dataset.id)});
 })();
 load();setInterval(load,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
