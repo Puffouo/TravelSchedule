@@ -378,14 +378,10 @@ button.lc,button.bx{font:inherit;color:inherit;text-align:left;width:100%;cursor
 .pk-ck{flex:none;width:20px;height:20px;margin:10px 7px;border:1.5px solid var(--sub);border-radius:6px;display:grid;place-items:center}
 .pk-ck.on{background:var(--ai);border-color:var(--ai)}
 .pk-ck.on::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#shop .pk-b{padding-top:10px}
+#shop .pk-n{cursor:default}
+.pk-i.done{opacity:.5}
 .pk-i.done .pk-n span{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--shu)}
-.pk-i.done .pk-n small{color:var(--sub)}
-.sh-im{font-size:.72rem!important}
-.sh-sv{margin:14px 0 -4px}
-.sh-d{gap:6px;font-size:.86rem}
-.sh-d>div{display:flex;gap:10px;white-space:pre-wrap}
-.sh-d>div span{flex:none;width:2.6em;color:var(--sub)}
-.sh-d img{display:block;max-width:100%;max-height:220px;border-radius:var(--r2);margin-top:4px}
 .sh-0{padding:40px 0;text-align:center;color:var(--sub);font-size:.88rem}
 .sh-ft{padding:10px 18px;border-top:1px dashed var(--line);background:var(--bg);color:var(--sub);font-size:.74rem;text-align:center}
 .mm{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
@@ -844,14 +840,12 @@ function pkRender(){
 })();
 /* ---- 待買清單＋備忘錄 ----
    資料來自試算表的 shop、memo 分頁（網頁只讀，在試算表編輯），大家都看得到
-   shop 欄位：item 品名｜where 店家｜who 誰買｜price 單價(日幣)｜qty 數量｜note 備註｜img 圖片網址｜done 已買(勾選框)
+   shop 欄位：item 品名｜where 在哪買(可空白，填了會在當天行程提醒)｜done 已買(勾選框)
    memo 欄位：title 標題｜body 內容｜day 哪一天(同 days 分頁的 day，留空＝全程)｜pin 置頂到首頁(勾選框) */
-let shop=[],memo=[],shMode='shop',shK='';
+let shop=[],memo=[],shMode='shop';
 const yes=v=>/^(true|y|yes|是|v|1|✓|✔|ok|已買)$/i.test(String(v||'').trim());
-const num=v=>+String(v||'').replace(/[^\d.]/g,'')||0;
-const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
 // 分頁不存在時 gviz 會回傳第一個分頁，所以用必填欄位過濾
-const parseShop=r=>r.filter(x=>x.item).map((x,i)=>({id:'s'+i,t:x.item,where:x.where||'',who:x.who||'',price:num(x.price),qty:Math.max(1,num(x.qty)||1),note:x.note||'',img:/^https?:/.test(x.img||'')?x.img:'',done:yes(x.done)}));
+const parseShop=r=>r.filter(x=>x.item).map((x,i)=>({id:'s'+i,t:x.item,where:x.where||'',done:yes(x.done)}));
 const parseMemo=r=>r.filter(x=>'body' in x&&(x.title||x.body)).map((x,i)=>({id:'m'+i,t:x.title||'',body:x.body||'',day:x.day||'',pin:yes(x.pin)}));
 const nrm=s=>String(s||'').toLowerCase().replace(/\s*[（(].*$/,'').replace(/[\s　・·]/g,'');
 // 當天行程的地點跟 where 對得上（互相包含）就提示
@@ -861,18 +855,9 @@ function shopHere(day){
 }
 const memoBox=x=>`<button type="button" class="box bx" data-open="memo" data-id="${x.id}"><b>記</b><div class="v"><strong>${esc(x.t||'備忘')}</strong>${x.body?`<span>${esc(x.body)}</span>`:''}</div></button>`;
 const dayName=k=>{const d=days.find(d=>d.day===k);return d?`${label(d)} ${d.date||''}`.trim():k};
-function shRow(x,view){
-  const open=shK===x.id;
-  const chip=view==='who'?(x.where?`<i>${esc(x.where)}</i>`:''):(x.who?`<em class="pk-c" style="--bc:var(--shu)">${esc(x.who)}</em>`:'');
-  const info=[x.where&&['店家',esc(x.where)],x.who&&['誰買',esc(x.who)],x.price&&['價格',yen(x.price)+(x.qty>1?` × ${x.qty} = ${yen(x.price*x.qty)}`:'')],x.note&&['備註',esc(x.note)]].filter(Boolean);
-  const ed=open?`<div class="pk-e sh-d">${info.map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join('')||'<div><span>沒有其他資訊</span></div>'}`+
-    (x.img?`<a href="${esc(x.img)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="${esc(x.t)}" loading="lazy"></a>`:'')+`</div>`:'';
-  return `<div class="pk-i${open?' open':''}${x.done?' done':''}" data-k="${x.id}"><span class="pk-ck${x.done?' on':''}" role="img" aria-label="${x.done?'已買':'未買'}"></span>`+
-    `<button type="button" class="pk-n" aria-expanded="${open}"><span>${esc(x.t)}</span>${x.qty>1?`<small>×${x.qty}</small>`:''}${x.img?'<small class="sh-im">📷</small>':''}${chip}</button></div>${ed}`;
-}
+const shRow=x=>`<div class="pk-i${x.done?' done':''}"><span class="pk-ck${x.done?' on':''}" role="img" aria-label="${x.done?'已買':'未買'}"></span><div class="pk-n"><span>${esc(x.t)}</span>${x.where?`<i>${esc(x.where)}</i>`:''}</div></div>`;
 function shRender(){
   const dl=document.getElementById('shop'),pb=dl.querySelector('.pk-b'),y=pb.scrollTop,isShop=shMode==='shop';
-  let view='where';try{view=localStorage.getItem('algs-shop-view')||'where'}catch(e){}
   dl.querySelector('.pk-h .seal').textContent=isShop?'買':'記';
   dl.querySelectorAll('.pk-v button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===shMode));
   dl.querySelector('.pk-bar').hidden=!isShop;
@@ -880,16 +865,12 @@ function shRender(){
   h2.firstChild.textContent=isShop?'待買清單':'備忘錄';
   let body;
   if(isShop){
-    const n=shop.length,d=shop.filter(x=>x.done).length,sum=shop.reduce((a,x)=>a+x.price*x.qty,0);
-    sm.textContent=`已買 ${d} / ${n}`+(sum?`・合計約 ${yen(sum)}`:'');
+    const n=shop.length,d=shop.filter(x=>x.done).length;
+    sm.textContent=`已買 ${d} / ${n}`;
     dl.querySelector('.pk-bar i').style.width=(n?d/n*100:0)+'%';
     dl.classList.toggle('pk-done',n>0&&d===n);
-    const key=view==='who'?'who':'where',keys=[...new Set(shop.map(x=>x[key]).filter(Boolean)),''];
-    const groups=keys.map(k=>({h:k?esc(k):(key==='who'?'還沒分配':'未指定店家'),list:shop.filter(x=>x[key]===k).sort((a,b)=>a.done-b.done)})).filter(g=>g.list.length);
-    body=(n?`<div class="pk-bs sh-sv">${[['where','依店家'],['who','依誰買']].map(([v,t])=>`<button type="button" data-sv="${v}" aria-pressed="${view===v}">${t}</button>`).join('')}</div>`:'')+
-      (n&&d===n?'<div class="pk-ok">全部買齊了 🎉</div>':'')+
-      (groups.map(g=>{const s=g.list.reduce((a,x)=>a+x.price*x.qty,0);
-        return `<div class="pk-g"><h3>${g.h}<span>${g.list.filter(x=>x.done).length}/${g.list.length}${s?`・${yen(s)}`:''}</span></h3>${g.list.map(x=>shRow(x,view)).join('')}</div>`}).join('')||'<div class="sh-0">試算表的 shop 分頁還沒有東西</div>');
+    body=(n&&d===n?'<div class="pk-ok">全部買齊了 🎉</div>':'')+
+      ([...shop.filter(x=>!x.done),...shop.filter(x=>x.done)].map(shRow).join('')||'<div class="sh-0">試算表的 shop 分頁還沒有東西</div>');
   }else{
     sm.textContent=`${memo.length} 則`;dl.classList.remove('pk-done');
     const list=[...memo.filter(x=>x.pin),...memo.filter(x=>!x.pin)];
@@ -901,7 +882,7 @@ function shRender(){
 }
 function shOpen(m,id){
   const dl=document.getElementById('shop');
-  if(m!==shMode){shMode=m;shK='';dl.querySelector('.pk-b').scrollTop=0}
+  if(m!==shMode){shMode=m;dl.querySelector('.pk-b').scrollTop=0}
   shRender();if(!dl.open)dl.showModal();dl.querySelector('.pk-b').focus();
   const el=id&&dl.querySelector(`[data-k="${id}"]`);
   if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}
@@ -917,8 +898,6 @@ function shOpen(m,id){
     if(!big.hidden){big.hidden=true;return}
     if(e.target===dl||e.target.closest('.pk-x'))return dl.close();
     const m=e.target.closest('[data-m]');if(m)return shOpen(m.dataset.m);
-    const v=e.target.closest('[data-sv]');if(v){try{localStorage.setItem('algs-shop-view',v.dataset.sv)}catch(_){}return shRender()}
-    const n=e.target.closest('.pk-n');if(n){const k=n.closest('[data-k]').dataset.k;shK=shK===k?'':k;return shRender()}
     const x=memo.find(x=>x.id===e.target.closest('.mm')?.dataset.k);if(!x)return;
     const txt=x.body||x.t;
     if(e.target.closest('[data-big]')){big.innerHTML=`${x.t&&x.body?`<small>${esc(x.t)}</small>`:''}<div>${esc(txt)}</div><p>點一下關閉</p>`;big.hidden=false;big.focus()}
@@ -926,7 +905,7 @@ function shOpen(m,id){
     if(c)(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{c.textContent='已複製 ✓'},()=>{c.textContent='無法複製'}).finally(()=>setTimeout(()=>{c.textContent='複製'},1500));
   });
   dl.addEventListener('keydown',e=>{if(e.key==='Escape'&&!big.hidden){e.preventDefault();big.hidden=true}});
-  dl.addEventListener('close',()=>{shK='';big.hidden=true});
+  dl.addEventListener('close',()=>{big.hidden=true});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!b.closest('dialog'))shOpen(b.dataset.open,b.dataset.id)});
 })();
 load();setInterval(load,REFRESH_MS);
