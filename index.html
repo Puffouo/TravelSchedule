@@ -102,6 +102,12 @@ footer{padding:22px 0 44px;font-size:.76rem;color:var(--sub);text-align:center}
 .sh svg{width:11px;height:11px;fill:var(--ai)}
 .sr{gap:10px}
 .sn{flex:1}
+/* 副項目：名稱在上、營業時間在下，地圖鈕靠右，避免時間太長把名稱擠成直排 */
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:6px}
+.sr .sn,.sr .sh{grid-column:1}
+.sr .sh{justify-self:start;max-width:100%;white-space:normal}
+.sr .sh svg{flex:none}
+.sr .mp{grid-column:2;grid-row:1/span 2}
 .mp{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;color:var(--ai);background:var(--paper)}
 .mp svg{width:13px;height:13px;fill:currentColor}
 .mp:hover{background:var(--ai2)}
