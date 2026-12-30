@@ -74,6 +74,8 @@ a.n1:hover{background-size:100% 100%}
 .d{font-size:.93rem;white-space:pre-wrap;margin-top:1px}
 .tr{margin-top:10px;padding:10px 12px;background:var(--ai2);border-radius:var(--r2);border-left:3px solid var(--ai);font-size:.84rem;white-space:pre-wrap}
 .n{margin-top:7px;font-size:.82rem;color:var(--sub);white-space:pre-wrap}
+a.nl,a.nl:visited{color:var(--ai);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:break-all}
+a.nl span{margin-left:2px;font-size:.9em;text-decoration:none;display:inline-block}
 .s{display:inline-block;margin-left:8px;padding:0 6px;font-size:.7rem;font-weight:700;border:1px solid;border-radius:var(--rs);line-height:1.5;vertical-align:2px;letter-spacing:.04em}
 .s.ok{color:var(--ai);border-color:var(--ai)}
 .s.no{color:var(--shu);border-color:var(--shu);background:var(--shu2)}
@@ -445,6 +447,8 @@ async function get(name){
   catch(e){throw new Error(`${name}：Google Sheet 失敗（${why1}）；本機 ${name}.csv 失敗（${e.message}）`)}
 }
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 備註可放連結：[文字](https://網址)，或直接貼網址
+const linkify = s => esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]+)/g,(m,t,u,bare)=>`<a class="nl" href="${u||bare}" target="_blank" rel="noopener">${t||'連結'}<span aria-hidden="true">↗</span></a>`);
 const mapUrl = it => {
   if(it.map==='-'||!it.place) return '';
   if(/^https?:/.test(it.map)) return it.map;
@@ -541,7 +545,7 @@ const isSub=it=>/^(y|yes|是|v|1|true)$/i.test(it.sub||'');
 function subHTML(s){
   const u=mapUrl(s),nm=s.place||s.detail;
   const name=u?`<a class="n1" href="${esc(u)}" target="_blank" rel="noopener">${esc(nm)}</a>`:esc(nm);
-  return `<div class="sr"><div class="sn"><div class="nm">${name}</div>`+(s.place&&s.detail?`<div class="sd">${esc(s.detail)}</div>`:'')+(s.note?`<div class="sd">${esc(s.note)}</div>`:'')+`</div>`+
+  return `<div class="sr"><div class="sn"><div class="nm">${name}</div>`+(s.place&&s.detail?`<div class="sd">${esc(s.detail)}</div>`:'')+(s.note?`<div class="sd">${linkify(s.note)}</div>`:'')+`</div>`+
     (s.hours?`<div class="sh">${CLOCK}${esc(s.hours)}</div>`:'')+
     (u?`<a class="mp" href="${esc(u)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(nm)}">${PIN}</a>`:'')+`</div>`;
 }
@@ -553,7 +557,7 @@ function itemHTML(it,subs=[],ps=''){
     (it.hours?`<div class="hr">${CLOCK}營業 ${esc(it.hours)}</div>`:'')+
     (detail?`<div class="d">${esc(detail)}</div>`:'')+
     (it.transport?`<div class="tr">${esc(it.transport)}</div>`:'')+
-    (it.note?`<div class="n">${esc(it.note)}</div>`:'')+(subs.length?`<div class="subs">${subs.map(subHTML).join('')}</div>`:'')+`</div></li>`;
+    (it.note?`<div class="n">${linkify(it.note)}</div>`:'')+(subs.length?`<div class="subs">${subs.map(subHTML).join('')}</div>`:'')+`</div></li>`;
 }
 function transitHTML(legs,st=''){
   const t=(legs.find(l=>l.time)||{}).time||'';
