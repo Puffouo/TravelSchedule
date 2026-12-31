@@ -377,6 +377,12 @@ html[data-theme=diary] .st::after{height:9px;border-radius:9px;background:var(--
 .pk-ok{margin:14px 0 4px;padding:10px;border-radius:var(--r2);background:var(--shu2);color:var(--shu);text-align:center;font-weight:700;font-size:.9rem}
 #pack:focus,.pk-b:focus{outline:none}
 @media(prefers-reduced-motion:reduce){#pack[open]{animation:none}}
+.st small{font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--sub);letter-spacing:.04em;order:2}
+.nt{list-style:none;margin:0;padding:4px 16px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--shu);border-radius:var(--r)}
+.nt li{display:block;position:relative;padding:10px 0 10px 18px;font-size:.92rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.nt li+li{border-top:1px solid var(--line)}
+.nt li::before{content:"";position:absolute;left:2px;top:1.15em;width:6px;height:6px;border-radius:50%;background:var(--shu)}
+html[data-theme=diary] .nt{border:1.5px dashed var(--line);border-left:3px solid var(--shu)}
 </style>
 </head>
 <body>
@@ -529,6 +535,9 @@ const label = d => /^\d+$/.test(d.day)?d.day+'日目':d.day;
 const CLOCK='<svg viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 14.2A6.2 6.2 0 1 1 8 1.8a6.2 6.2 0 0 1 0 12.4zM8.9 4H7.4v4.6l3.6 2.2.8-1.2-2.9-1.7z"/></svg>';
 const PIN='<svg viewBox="0 0 16 16"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0zm0 7.6a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2z"/></svg>';
 
+// 當日注意事項：試算表 notice 分頁，欄位 date（例如 1/30）、todo（要做的事，可放連結），一天可以有好幾列
+let notice=[];
+const mdOf=s=>{const m=String(s||'').match(/(\d{1,2})\s*\/\s*(\d{1,2})/);return m?[+m[1],+m[2]]:null};
 let days=[],cur=location.hash.slice(1)?decodeURIComponent(location.hash.slice(1)):'';
 
 function build(d,it){
@@ -616,6 +625,8 @@ function renderHome(animate){
     else if(t0<=end)cd=`<div class="cd"><div class="cn">旅行中</div></div>`;
     else cd=`<div class="cd"><div class="cn" style="font-size:1.8rem">旅程結束</div><div class="cl">謝謝大家，辛苦了</div></div>`;
   }
+  const todo=notice.filter(x=>{const md=mdOf(x.date);return n.y===TRIP.year&&md[0]===n.m&&md[1]===n.d});
+  const nb=todo.length?`<h3 class="st">今日注意事項<small>${n.m}/${n.d}</small></h3><ul class="nt">${todo.map(x=>`<li>${linkify(x.todo)}</li>`).join('')}</ul>`:'';
   // 同行者放在倒數卡片底部
   const pp=TRIP.travelers.map(x=>`<div class="cm"><i>${x.img?`<img src="${esc(x.img)}" alt="">`:esc(x.icon||[...x.name][0])}</i><span>${esc(x.name)}</span></div>`).join('');
   const ppRow=`<div class="cp"><small>同行 ${TRIP.travelers.length} 人</small>${pp}</div>`;
@@ -626,7 +637,7 @@ function renderHome(animate){
   const dl=days.map(d=>{
     const sm=summary(d);
     return `<button class="dc${todayDay&&todayDay.day===d.day?' today':''}" data-day="${esc(d.day)}"><div class="dt"><b>${esc(d.date||'')}</b><span>${esc(wk(d.date))}</span></div><div class="dm"><small>${esc(label(d))}</small><strong>${esc(d.title||sm||'行程')}</strong>${d.title&&sm?`<span>${esc(sm)}</span>`:''}</div>${(w=>w?`<span class="dw">${WMO(w.code)[0]}<small>${deg(w.lo)}/${deg(w.hi)}</small></span>`:'')(wxOf(d))}<i>›</i></button>`}).join('');
-  document.getElementById('main').innerHTML=`<div class="home${animate?' fade':''}">${cd}<h3 class="st">連結</h3><div class="lk">${lk}</div><h3 class="st">行程一覽</h3><div class="dl">${dl}</div></div>`;
+  document.getElementById('main').innerHTML=`<div class="home${animate?' fade':''}">${cd}${nb}<h3 class="st">連結</h3><div class="lk">${lk}</div><h3 class="st">行程一覽</h3><div class="dl">${dl}</div></div>`;
   document.title='北海道 ALGS 行';
   const cu=document.querySelector('.cu');
   if(cu&&!countDone&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -677,8 +688,10 @@ document.addEventListener('touchend',e=>{
 
 async function load(){
   try{
+    const nt=get('notice').catch(()=>null);
     const [d,it]=await Promise.all([get('days'),get('data')]);
     build(d,it);
+    const nr=await nt;if(nr)notice=nr.filter(x=>'todo' in x&&x.todo&&mdOf(x.date));
     const first=!window.__r;window.__r=1;
     const y=scrollY;render(false);if(!first)scrollTo(0,y);else toMark();
     loadWx().catch(e=>console.warn('天氣',e));
